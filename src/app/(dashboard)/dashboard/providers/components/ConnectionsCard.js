@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { getStatusVariant as getConnectionStatusVariant } from "@/shared/utils/connectionStatus";
 import PropTypes from "prop-types";
 import { Card, Badge, Button, Modal, Select, Toggle, EditConnectionModal, ConfirmModal } from "@/shared/components";
+import { subscribeClock } from "@/shared/utils/clock";
 import WebLoginButton from "./WebLoginButton";
 
 // ── CooldownTimer ──────────────────────────────────────────────
@@ -20,8 +21,7 @@ function CooldownTimer({ until }) {
       else setRemaining(`${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`);
     };
     update();
-    const t = setInterval(update, 1000);
-    return () => clearInterval(t);
+    return subscribeClock(update);
   }, [until]);
 
   if (!remaining) return null;
@@ -72,8 +72,8 @@ function ConnectionRow({ connection, proxyPools, isOAuth, isFirst, isLast, onMov
       setIsCooldown(!!until);
     };
     check();
-    const t = modelLockUntil ? setInterval(check, 1000) : null;
-    return () => { if (t) clearInterval(t); };
+    if (!modelLockUntil) return;
+    return subscribeClock(check);
   }, [modelLockUntil]);
 
   useEffect(() => {

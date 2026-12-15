@@ -13,6 +13,7 @@ function isLLMProvider(id) {
 import Badge from "./Badge";
 import Card from "./Card";
 import { Skeleton } from "./Loading";
+import { subscribeClock } from "@/shared/utils/clock";
 import OverviewCardsBase from "@/app/(dashboard)/dashboard/usage/components/OverviewCards";
 import UsageTableBase, { fmt, fmtTime } from "@/app/(dashboard)/dashboard/usage/components/UsageTable";
 import { buildUsageGroups } from "@/shared/utils/usageGrouping";
@@ -193,26 +194,6 @@ function timeAgo(timestamp) {
 }
 
 // Shared one-second clock for all relative timestamps.
-const clockSubscribers = new Set();
-let clockTimer = null;
-
-function subscribeClock(callback) {
-  clockSubscribers.add(callback);
-  if (!clockTimer) {
-    clockTimer = setInterval(() => {
-      clockSubscribers.forEach((fn) => fn());
-    }, 1000);
-  }
-  return () => {
-    clockSubscribers.delete(callback);
-    if (clockSubscribers.size === 0 && clockTimer) {
-      clearInterval(clockTimer);
-      clockTimer = null;
-    }
-  };
-}
-
-// Auto-update time display every second without re-rendering parent
 function TimeAgo({ timestamp }) {
   const [, setTick] = useState(0);
 

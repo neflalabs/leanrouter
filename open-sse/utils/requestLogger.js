@@ -57,16 +57,32 @@ async function createLogSession(sourceFormat, targetFormat, model) {
   }
 }
 
-// Write JSON file
+// Write JSON file off the request path: logging is diagnostic and must not
+// block the event loop with synchronous disk writes.
 function writeJsonFile(sessionPath, filename, data) {
   if (!fs || !sessionPath) return;
-  
+
   try {
     const filePath = path.join(sessionPath, filename);
-    fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+    fs.promises.writeFile(filePath, JSON.stringify(data, null, 2)).catch((err) => {
+      console.log(`[LOG] Failed to write ${filename}:`, err.message);
+    });
   } catch (err) {
     console.log(`[LOG] Failed to write ${filename}:`, err.message);
   }
+}
+
+// Per-file append queue so chunk order survives async writes.
+const appendQueues = new Map();
+function appendChunk(sessionPath, filename, chunk) {
+  if (!fs || !sessionPath) return;
+  const filePath = path.join(sessionPath, filename);
+  const prev = appendQueues.get(filePath) || Promise.resolve();
+  const next = prev
+    .then(() => fs.promises.appendFile(filePath, chunk))
+    .catch(() => {})
+    .finally(() => { if (appendQueues.get(filePath) === next) appendQueues.delete(filePath); });
+  appendQueues.set(filePath, next);
 }
 
 // Mask sensitive data in headers (DISABLED - keep full token for testing)
@@ -177,24 +193,12 @@ export async function createRequestLogger(sourceFormat, targetFormat, model) {
     
     // 5. Append streaming chunk to provider response
     appendProviderChunk(chunk) {
-      if (!fs || !sessionPath) return;
-      try {
-        const filePath = path.join(sessionPath, "5_res_provider.txt");
-        fs.appendFileSync(filePath, chunk);
-      } catch (err) {
-        // Ignore append errors
-      }
+      appendChunk(sessionPath, "5_res_provider.txt", chunk);
     },
     
     // 6. Append OpenAI intermediate chunks (target → openai)
     appendOpenAIChunk(chunk) {
-      if (!fs || !sessionPath) return;
-      try {
-        const filePath = path.join(sessionPath, "6_res_openai.txt");
-        fs.appendFileSync(filePath, chunk);
-      } catch (err) {
-        // Ignore append errors
-      }
+      appendChunk(sessionPath, "6_res_openai.txt", chunk);
     },
     
     // 7. Log converted response to client (for non-streaming)
@@ -207,13 +211,7 @@ export async function createRequestLogger(sourceFormat, targetFormat, model) {
     
     // 7. Append streaming chunk to converted response
     appendConvertedChunk(chunk) {
-      if (!fs || !sessionPath) return;
-      try {
-        const filePath = path.join(sessionPath, "7_res_client.txt");
-        fs.appendFileSync(filePath, chunk);
-      } catch (err) {
-        // Ignore append errors
-      }
+      appendChunk(sessionPath, "7_res_client.txt", chunk);
     },
     
     // 6. Log error

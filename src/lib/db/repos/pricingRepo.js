@@ -6,13 +6,19 @@ const pricingKv = makeKv("pricing");
 const CACHE_TTL_MS = 5000;
 
 let cache = { value: null, expiresAt: 0 };
+let userCache = { value: null, expiresAt: 0 };
 
 function invalidate() {
   cache = { value: null, expiresAt: 0 };
+  userCache = { value: null, expiresAt: 0 };
 }
 
 async function getUserPricing() {
-  return await pricingKv.getAll();
+  const now = Date.now();
+  if (userCache.value && userCache.expiresAt > now) return userCache.value;
+  const value = await pricingKv.getAll();
+  userCache = { value, expiresAt: now + CACHE_TTL_MS };
+  return value;
 }
 
 export async function getPricing() {

@@ -198,7 +198,10 @@ export function createDisconnectAwareStream(transformStream, streamController, o
  * @param {object} streamController - Stream controller from createStreamController
  */
 export function pipeWithDisconnect(providerResponse, transformStream, streamController, onAbortTerminal = null, stallTimeoutMs = STREAM_STALL_TIMEOUT_MS) {
+  // One deadline timer per timeout window instead of clearTimeout+setTimeout on
+  // every chunk: when it fires we re-arm for the remaining idle budget only.
   let stallTimer = null;
+  let ended = false;
   let chunkCount = 0;
   let totalBytes = 0;
   let lastChunkAt = Date.now();
@@ -206,18 +209,26 @@ export function pipeWithDisconnect(providerResponse, transformStream, streamCont
   const t0 = Date.now();
   const tag = "STREAM";
   const clearStall = () => {
+    ended = true;
     if (stallTimer) { clearTimeout(stallTimer); stallTimer = null; }
   };
-  const armStall = () => {
-    clearStall();
+  const scheduleStallCheck = (delay) => {
+    if (ended) return;
     stallTimer = setTimeout(() => {
       stallTimer = null;
+      if (ended) return;
+      const idle = Date.now() - lastChunkAt;
+      if (idle < stallTimeoutMs) {
+        scheduleStallCheck(Math.max(1, stallTimeoutMs - idle));
+        return;
+      }
       abortMessage = "stream stall timeout";
-      dbg(tag, `STALL TIMEOUT ${stallTimeoutMs}ms | chunks=${chunkCount} | bytes=${totalBytes} | sinceLast=${Date.now() - lastChunkAt}ms`);
+      dbg(tag, `STALL TIMEOUT ${stallTimeoutMs}ms | chunks=${chunkCount} | bytes=${totalBytes} | sinceLast=${idle}ms`);
       streamController.handleError?.(new Error("stream stall timeout"));
       streamController.abort?.();
-    }, stallTimeoutMs);
+    }, delay);
   };
+  const armStall = () => scheduleStallCheck(stallTimeoutMs);
 
   // Wrap controller so every termination path clears the stall timer.
   // Without this, abort/cancel/downstream-error paths leave the timer armed
@@ -247,7 +258,6 @@ export function pipeWithDisconnect(providerResponse, transformStream, streamCont
       if (isDebugEnabled && (chunkCount <= 5 || chunkCount % 20 === 0 || gap > 5000)) {
         dbg(tag, `chunk #${chunkCount} | size=${sz}B | gap=${gap}ms | total=${totalBytes}B`);
       }
-      armStall();
       controller.enqueue(chunk);
     },
     flush() { dbg(tag, `upstream EOF | chunks=${chunkCount} | bytes=${totalBytes} | dur=${Date.now() - t0}ms`); clearStall(); }

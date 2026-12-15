@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
+import { subscribeClock } from "@/shared/utils/clock";
 
 export default function CooldownTimer({ until }) {
   const [remaining, setRemaining] = useState("");
@@ -24,8 +25,7 @@ export default function CooldownTimer({ until }) {
     };
 
     updateRemaining();
-    const interval = setInterval(updateRemaining, 1000);
-    return () => clearInterval(interval);
+    return subscribeClock(updateRemaining);
   }, [until]);
 
   if (!remaining) return null;
