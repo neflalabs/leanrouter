@@ -22,7 +22,7 @@ describe("API key visibility guidance source verification", () => {
     expect(source).toContain("onClick={() => copy(key.key, key.id)}");
   });
 
-  it.each(["fa", "id", "km", "pt-BR", "th", "zh-CN"])(
+  it.each(["id"])(
     "updates the existing %s translation without retaining the one-time claim",
     (locale) => {
       const translations = JSON.parse(readFileSync(

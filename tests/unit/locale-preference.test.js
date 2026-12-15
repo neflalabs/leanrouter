@@ -24,45 +24,45 @@ describe("dashboard locale preference", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("loads the chosen translations when the browser comes back without a locale cookie", async () => {
-    fetch.mockResolvedValueOnce(Response.json({ success: true, locale: "zh-CN" }));
-    fetch.mockResolvedValueOnce(Response.json({ Settings: "设置" }));
+    fetch.mockResolvedValueOnce(Response.json({ success: true, locale: "id" }));
+    fetch.mockResolvedValueOnce(Response.json({ Settings: "Pengaturan" }));
 
-    await savePreferredLocale("zh-CN");
+    await savePreferredLocale("id");
     expect(fetch).toHaveBeenCalledWith("/api/locale", expect.objectContaining({
-      method: "POST", body: JSON.stringify({ locale: "zh-CN" }),
+      method: "POST", body: JSON.stringify({ locale: "id" }),
     }));
     expect(document.cookie).toBe("");
     await initRuntimeI18n();
-    expect(fetch).toHaveBeenLastCalledWith("/i18n/literals/zh-CN.json");
-    expect(getCurrentLocale()).toBe("zh-CN");
-    expect(translate("Settings")).toBe("设置");
+    expect(fetch).toHaveBeenLastCalledWith("/i18n/literals/id.json");
+    expect(getCurrentLocale()).toBe("id");
+    expect(translate("Settings")).toBe("Pengaturan");
   });
 
   it("prefers the last saved language when an older cookie remains", async () => {
     document.cookie = "locale=en";
-    fetch.mockResolvedValueOnce(Response.json({ success: true, locale: "zh-CN" }));
-    await savePreferredLocale("zh-CN");
-    expect(getPreferredLocale()).toBe("zh-CN");
+    fetch.mockResolvedValueOnce(Response.json({ success: true, locale: "id" }));
+    await savePreferredLocale("id");
+    expect(getPreferredLocale()).toBe("id");
   });
 
   it("keeps the existing cookie preference when no browser preference is saved", () => {
-    document.cookie = "other=1; locale=zh-TW";
-    expect(getPreferredLocale()).toBe("zh-TW");
+    document.cookie = "other=1; locale=id";
+    expect(getPreferredLocale()).toBe("id");
   });
 
   it("uses the cookie when localStorage is blocked", async () => {
     Object.defineProperty(window, "localStorage", { get: () => { throw new Error("Storage is blocked"); } });
-    document.cookie = "locale=ko";
-    fetch.mockResolvedValueOnce(Response.json({ success: true, locale: "ko" }));
-    await expect(savePreferredLocale("ko")).resolves.toBeUndefined();
-    expect(getPreferredLocale()).toBe("ko");
+    document.cookie = "locale=en";
+    fetch.mockResolvedValueOnce(Response.json({ success: true, locale: "en" }));
+    await expect(savePreferredLocale("en")).resolves.toBeUndefined();
+    expect(getPreferredLocale()).toBe("en");
   });
 
   it("does not save a rejected language change", async () => {
-    document.cookie = "locale=ko";
+    document.cookie = "locale=en";
     fetch.mockResolvedValueOnce(new Response(null, { status: 500 }));
-    await expect(savePreferredLocale("zh-CN")).rejects.toThrow("Locale update failed (500)");
-    expect(getPreferredLocale()).toBe("ko");
+    await expect(savePreferredLocale("id")).rejects.toThrow("Locale update failed (500)");
+    expect(getPreferredLocale()).toBe("en");
   });
 
   it("defaults to English when the cookie is malformed", () => {
