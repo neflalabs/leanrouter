@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, master]
     paths:
-      - "gitbook/**"
+      - "apps/gitbook/**"
       - ".github/workflows/gitbook-pages.yml"
   workflow_dispatch:
 
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: gitbook
+        working-directory: apps/gitbook
     steps:
       - uses: actions/checkout@v5
 
@@ -43,7 +43,7 @@ jobs:
           deploy_key: ${{ secrets.GH_PAGES_DEPLOY_KEY }}
           external_repository: 9router/9router.github.io
           publish_branch: main
-          publish_dir: gitbook/out
+          publish_dir: apps/gitbook/out
           force_orphan: true
           user_name: github-actions[bot]
           user_email: github-actions[bot]@users.noreply.github.com

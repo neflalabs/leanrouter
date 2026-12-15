@@ -1,6 +1,6 @@
 
 <div align="center">
-  <img src="./images/9router.png?1" alt="9Router Dashboard" width="800"/>
+  <img src="./docs/images/9router.png?1" alt="9Router Dashboard" width="800"/>
   
   # 9Router - 免费 AI 路由器与 Token 节省器
   
@@ -16,7 +16,7 @@
   
   [🚀 快速开始](#-快速开始) • [💡 功能特点](#-主要功能) • [📖 设置指南](#-设置指南) • [🌐 网站](https://9router.com)
 
-  [🇻🇳 Tiếng Việt](./i18n/README.vi.md) • [🇨🇳 中文](./i18n/README.zh-CN.md) • [🇯🇵 日本語](./i18n/README.ja-JP.md)
+  [🇻🇳 Tiếng Việt](./docs/i18n/README.vi.md) • [🇨🇳 中文](./docs/i18n/README.zh-CN.md) • [🇯🇵 日本語](./docs/i18n/README.ja-JP.md)
 </div>
 
 ---

@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./images/9router.png?1" alt="داشبورد 9Router" width="800"/>
+  <img src="../images/9router.png?1" alt="داشبورد 9Router" width="800"/>
   
   # 9Router - مسیریاب رایگان هوش مصنوعی و ذخیره‌ساز توکن
   
@@ -17,7 +17,7 @@
 
 [🚀 شروع سریع](#-شروع-سریع) • [💡 ویژگی‌ها](#-ویژگی‌های-کلیدی) • [📖 راه‌اندازی](#-راهنمای-راه‌اندازی) • [🌐 وب‌سایت](https://9router.com)
 
-[🇻🇳 Tiếng Việt](./i18n/README.vi.md) • [🇨🇳 中文](./i18n/README.zh-CN.md) • [🇯🇵 日本語](./i18n/README.ja-JP.md) • [🇷🇺 Русский](./i18n/README.ru.md) • [🇮🇷 فارسی](./i18n/README.fa_IR.md)
+[🇻🇳 Tiếng Việt](./docs/i18n/README.vi.md) • [🇨🇳 中文](./docs/i18n/README.zh-CN.md) • [🇯🇵 日本語](./docs/i18n/README.ja-JP.md) • [🇷🇺 Русский](./docs/i18n/README.ru.md) • [🇮🇷 فارسی](./docs/i18n/README.fa_IR.md)
 
 </div>
 

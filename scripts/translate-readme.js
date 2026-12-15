@@ -125,7 +125,7 @@ ${readmeContent}`;
     .replace(/<img src="\.\/images\//g, '<img src="../images/')
     .replace(/<img src="\.\/public\//g, '<img src="../public/');
   
-  const i18nDir = path.join(__dirname, '../i18n');
+  const i18nDir = path.join(__dirname, '../docs/i18n');
   if (!fs.existsSync(i18nDir)) {
     fs.mkdirSync(i18nDir, { recursive: true });
   }

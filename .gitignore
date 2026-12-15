@@ -49,8 +49,7 @@ data/
 logs/*
 source/*
 .cursor/*
-docs/*
-!docs/ARCHITECTURE.md
+# docs/ is tracked; only local scratch under it is ignored.
 test/*
 open-sse/test/*
 RM.vn.md
@@ -71,7 +70,7 @@ ecosystem.config.*
 
 scripts/agSniffer/*
 gitbooks/*
-gitbook/README.md
+apps/gitbook/README.md
 
 # Refactor backup reference (do not bundle/lint)
 open-sse.old/
@@ -79,6 +78,8 @@ open-sse.old/
 graphify-out/*
 
 # Local-only working dirs (notes, vendored repos, scripts, skills)
+TaskDev/
+taskdev.config.json
 .claude/
 .docs/
 .repo/
