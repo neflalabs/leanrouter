@@ -13,6 +13,10 @@ const proxyClientMaxBodySize = process.env.NINEROUTER_PROXY_CLIENT_MAX_BODY_SIZE
 const nextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   output: "standalone",
+  // Dev-only: Next blocks HMR/asset requests whose Origin is not localhost, which leaves
+  // the page stuck loading when the dev server is opened from another machine on the LAN.
+  // Add the LAN origin(s) via NEXT_DEV_ORIGINS (comma-separated), e.g. NEXT_DEV_ORIGINS=10.0.12.19.
+  allowedDevOrigins: (process.env.NEXT_DEV_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean),
   // `open` must stay external. It derives its own directory from `import.meta.url`, and
   // webpack replaces that with the absolute path of the BUILD machine as a string literal.
   // A release built on macOS therefore ships `file:///Users/.../open/index.js`, which

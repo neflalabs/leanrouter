@@ -8,7 +8,6 @@ import ProviderIcon from "@/shared/components/ProviderIcon";
 import HeaderMenu from "@/shared/components/HeaderMenu";
 import HeaderLanguage from "@/shared/components/HeaderLanguage";
 import ThemeToggle from "@/shared/components/ThemeToggle";
-import DonateModal from "@/shared/components/DonateModal";
 import { useHeaderSearchStore } from "@/store/headerSearchStore";
 import { useHeaderFilterStore } from "@/store/headerFilterStore";
 import { MEDIA_PROVIDER_KINDS, AI_PROVIDERS, OAUTH_PROVIDERS, APIKEY_PROVIDERS } from "@/shared/constants/providers";
@@ -109,7 +108,7 @@ const getPageInfo = (pathname) => {
   if (pathname.includes("/mitm"))
     return {
       title: "MITM Proxy",
-      description: "Intercept CLI tool traffic and route through 9Router",
+      description: "Intercept CLI tool traffic and route through leanrouter",
       icon: "security",
       breadcrumbs: [],
     };
@@ -137,7 +136,7 @@ const getPageInfo = (pathname) => {
   if (pathname.includes("/skills"))
     return {
       title: "Agent Skills",
-      description: "Copy a link and paste to your AI to use 9Router — no install needed",
+      description: "Copy a link and paste to your AI to use leanrouter — no install needed",
       icon: "extension",
       breadcrumbs: [],
     };
@@ -190,7 +189,6 @@ export default function Header({ onMenuClick, showMenuButton = true }) {
   const pathname = usePathname();
   const [displayName, setDisplayName] = useState("");
   const [loginMethod, setLoginMethod] = useState("");
-  const [donateOpen, setDonateOpen] = useState(false);
 
   // Memoize page info to prevent unnecessary recalculations
   const pageInfo = useMemo(() => getPageInfo(pathname), [pathname]);
@@ -328,22 +326,12 @@ export default function Header({ onMenuClick, showMenuButton = true }) {
         )}
         <HeaderFilter />
         <HeaderSearch />
-        <button
-          type="button"
-          onClick={() => setDonateOpen(true)}
-          className="hidden sm:flex h-9 items-center gap-1.5 px-3.5 rounded-full lg-inset text-sm font-medium text-text-muted transition-colors hover:text-text-main"
-          aria-label="Donate"
-        >
-          <span aria-hidden="true" className="material-symbols-outlined text-brand-500" style={{ fontSize: "18px" }}>volunteer_activism</span>
-          <span className="hidden sm:inline">Donate</span>
-        </button>
         <div className="flex h-9 items-center gap-0.5 rounded-full lg-inset p-0.5">
           <ThemeToggle />
           <HeaderLanguage />
           <HeaderMenu onLogout={handleLogout} />
         </div>
       </div>
-      <DonateModal isOpen={donateOpen} onClose={() => setDonateOpen(false)} />
     </header>
   );
 }
