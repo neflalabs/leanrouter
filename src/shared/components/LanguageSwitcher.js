@@ -110,7 +110,7 @@ export default function LanguageSwitcher({ className = "", isOpen: controlledOpe
             aria-modal="true"
             aria-label="Select Language"
             tabIndex={-1}
-            className="relative w-full lg-glass-strong rounded-[28px] lg-materialize max-w-2xl flex flex-col max-h-[80vh]"
+            className="relative w-full lg-glass-strong rounded-[28px] lg-materialize max-w-md flex flex-col max-h-[80vh]"
           >
             {/* Modal header */}
             <div className="flex items-center justify-between p-3 border-b border-border">
@@ -125,9 +125,9 @@ export default function LanguageSwitcher({ className = "", isOpen: controlledOpe
               </button>
             </div>
 
-            {/* Modal body - fixed grid columns, equal sizing */}
-            <div className="p-6 overflow-y-auto flex-1">
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))] gap-2">
+            {/* Modal body - centered, symmetric 2-column grid */}
+            <div className="p-5 overflow-y-auto flex-1">
+              <div className="flex flex-wrap justify-center gap-3">
                 {LOCALES.map((item) => {
                   const active = locale === item;
                   const info = getLocaleInfo(item);
@@ -138,19 +138,16 @@ export default function LanguageSwitcher({ className = "", isOpen: controlledOpe
                       aria-pressed={active}
                       onClick={() => handleSetLocale(item)}
                       disabled={isPending}
-                      className={`flex flex-col items-center justify-start gap-1 px-2 py-3 rounded-lg text-xs font-medium transition-colors w-full ${
+                      className={`flex w-32 flex-col items-center justify-center gap-2 px-3 py-5 rounded-2xl text-sm font-medium transition-colors ${
                         active
                           ? "bg-primary/15 text-primary ring-2 ring-primary"
                           : "text-text-main hover:bg-black/5 dark:hover:bg-white/5"
                       } ${isPending ? "opacity-70 cursor-wait" : ""}`}
                       title={info.name}
                     >
-                      <span className="text-2xl">{info.flag}</span>
-                      {/* Fixed 2-line height so all cards are uniform */}
-                      <span className="text-center leading-tight line-clamp-2 h-8 flex items-center">{info.name}</span>
-                      {active && (
-                        <span className="material-symbols-outlined text-sm">check</span>
-                      )}
+                      <span className="text-3xl leading-none">{info.flag}</span>
+                      <span className="text-center leading-tight">{info.name}</span>
+                      <span className={`material-symbols-outlined text-base ${active ? "" : "invisible"}`} aria-hidden={!active}>check</span>
                     </button>
                   );
                 })}
