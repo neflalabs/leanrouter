@@ -13,7 +13,7 @@
 
   [🚀 クイックスタート](#-クイックスタート) • [💡 機能](#-主な機能) • [📖 セットアップ](#-セットアップガイド) • [🌐 ウェブサイト](https://9router.com)
 
-  [🇻🇳 Tiếng Việt](./README.vi.md) • [🇨🇳 中文](./README.zh-CN.md) • [🇯🇵 日本語](./README.ja-JP.md)
+  [🇻🇳 Tiếng Việt](./README.vi.md) • [🇯🇵 日本語](./README.ja-JP.md)
 </div>
 
 ---

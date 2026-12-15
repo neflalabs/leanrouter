@@ -17,7 +17,7 @@
 
 [🚀 شروع سریع](#-شروع-سریع) • [💡 ویژگی‌ها](#-ویژگی‌های-کلیدی) • [📖 راه‌اندازی](#-راهنمای-راه‌اندازی) • [🌐 وب‌سایت](https://9router.com)
 
-[🇻🇳 Tiếng Việt](./docs/i18n/README.vi.md) • [🇨🇳 中文](./docs/i18n/README.zh-CN.md) • [🇯🇵 日本語](./docs/i18n/README.ja-JP.md) • [🇷🇺 Русский](./docs/i18n/README.ru.md) • [🇮🇷 فارسی](./docs/i18n/README.fa_IR.md)
+[🇻🇳 Tiếng Việt](./README.vi.md) • [🇯🇵 日本語](./README.ja-JP.md) • [🇷🇺 Русский](./README.ru.md) • [🇮🇷 فارسی](./README.fa_IR.md)
 
 </div>
 
