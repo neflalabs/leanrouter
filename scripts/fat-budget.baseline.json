@@ -1,0 +1,6 @@
+{
+  "totalLoc": 188487,
+  "dupWindows": 2610,
+  "deadLoc": 0,
+  "note": "After dead-code removal (14 files) + registry collapse (110 files -> provider-entries.js, 42 remain). Tighten as duplication drops."
+}
