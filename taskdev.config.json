@@ -1,0 +1,16 @@
+{
+  "projectName": "leanrouter (9Router)",
+  "timezone": "Asia/Jakarta",
+  "calverPattern": "v{YYYY}.{MM}.x",
+  "language": "id",
+  "categories": [
+    "01_Foundation_And_Architecture",
+    "02_Core_Domain_Logic",
+    "03_Security_And_Access_Control",
+    "04_UI_UX_And_Client_Experience",
+    "05_Audits_Maintenance_And_Bugfixes"
+  ],
+  "noteFolder": "Note",
+  "defaultComponents": "src/...",
+  "author": "AI / Developer"
+}
