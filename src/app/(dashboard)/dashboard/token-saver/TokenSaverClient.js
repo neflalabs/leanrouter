@@ -6,7 +6,6 @@ import { Card, Button, Input, Modal, Select, Toggle, ConfirmModal } from "@/shar
 import { useCopyToClipboard } from "@/shared/hooks/useCopyToClipboard";
 import { getCurrentLocale, onLocaleChange, translate } from "@/i18n/runtime";
 import {
-  WENYAN_LOCALES,
   CAVEMAN_LEVELS,
   PONYTAIL_LEVELS,
 } from "../endpoint/endpointConstants";
@@ -267,18 +266,17 @@ export default function TokenSaverClient() {
     return onLocaleChange(() => setLocale(getCurrentLocale()));
   }, []);
 
-  const isWenyanLocale = WENYAN_LOCALES.includes(locale);
-  const visibleCavemanLevels = isWenyanLocale
-    ? CAVEMAN_LEVELS
-    : CAVEMAN_LEVELS.filter((lvl) => !lvl.wenyan);
+  // wenyan levels are only meaningful for classical-Chinese readers; the UI now
+  // ships en/id locales only, so they are never offered.
+  const visibleCavemanLevels = CAVEMAN_LEVELS.filter((lvl) => !lvl.wenyan);
 
   useEffect(() => {
     const current = CAVEMAN_LEVELS.find((lvl) => lvl.id === cavemanLevel);
-    if (current?.wenyan && !isWenyanLocale) {
+    if (current?.wenyan) {
       setCavemanLevel("ultra");
       patchSetting({ cavemanLevel: "ultra" });
     }
-  }, [isWenyanLocale, cavemanLevel]);
+  }, [cavemanLevel]);
 
   const patchSetting = async (patch) => {
     try {

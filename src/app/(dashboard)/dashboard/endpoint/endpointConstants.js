@@ -1,5 +1,3 @@
-export const WENYAN_LOCALES = ["zh-CN", "zh-TW"];
-
 export const TUNNEL_BENEFITS = [
   { icon: "public", title: "Access Anywhere", desc: "Use your API from any network" },
   { icon: "group", title: "Share Endpoint", desc: "Share URL with team members" },

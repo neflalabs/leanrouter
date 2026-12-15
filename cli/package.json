@@ -1,7 +1,7 @@
 {
   "name": "9router",
   "version": "0.6.3",
-  "description": "9Router CLI - Start and manage 9Router server",
+  "description": "leanrouter CLI - Start and manage the leanrouter server",
   "bin": {
     "9router": "./cli.js"
   },

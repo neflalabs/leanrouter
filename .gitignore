@@ -1,6 +1,6 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.*
@@ -10,87 +10,53 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# Build output (regenerable)
 /.next/
 /.next-cli-build/
 /out/
-cli/.build-home/
-product
-# production
 /build
-.idea/
+/coverage
+cli/.build-home/
 
-# misc
+# Lockfiles (installs are driven by package.json here)
+package-lock.json
+
+# Env files (opt in to committing)
+.env*
+!.env.example
+
+# Editor / OS
 .DS_Store
+.idea/
+.vscode/
 *.pem
+*.tsbuildinfo
+next-env.d.ts
 
-# debug
+# Debug logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+debug.log
 
-# env files (can opt-in for committing if needed)
-.env*
-!.env.example
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-.bin/*
+# Runtime data and logs
 data/
-logs/*
-source/*
-.cursor/*
-# docs/ is tracked; only local scratch under it is ignored.
-test/*
-open-sse/test/*
-RM.vn.md
-RM.md
-cursor/*
-PUBLIC.md
-Thanks.md
-PUBLIC.en.md
-PR/*
-package-lock.json
+logs/
 
-
-#Ignore vscode AI rules
-.github/instructions/codacy.instructions.md
-README1.md
-deploy*.sh
-ecosystem.config.*
-
-scripts/agSniffer/*
-gitbooks/*
-apps/gitbook/README.md
-
-# Refactor backup reference (do not bundle/lint)
-open-sse.old/
-.graphifyignore
-graphify-out/*
-
-# Local-only working dirs (notes, vendored repos, scripts, skills)
+# Local-only working dirs (agent notebooks, vendored repos, scratch)
 TaskDev/
 taskdev.config.json
 .claude/
+.cursor/
 .docs/
 .repo/
 .script/
 .codegraph/
 .PR/
-.next-analyze/*
-
-# Kiro local workspace state
 .kiro/
-9router-*
+.next-analyze/*
+.scratch/
 
 # Local sensitive / temp files
 .engine-token.txt
@@ -101,5 +67,3 @@ taskdev.config.json
 .dev-server-err.log
 .start-dev.ps1
 start-dev-silent.cjs
-debug.log
-.scratch/
