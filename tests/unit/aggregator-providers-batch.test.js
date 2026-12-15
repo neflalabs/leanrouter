@@ -85,11 +85,11 @@ describe("provider icons", () => {
   // This file lives in tests/unit/, so resolve icons against the repo root.
   const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-  it("ships a /public/providers/{id}.png for every provider in the batch", () => {
-    // getProviderIconSrc() resolves /providers/{id}.png and falls back to the
+  it("ships a /public/providers/{id}.webp for every provider in the batch", () => {
+    // getProviderIconSrc() resolves /providers/{id}.webp and falls back to the
     // textIcon tile when the file 404s, so a missing icon is silent in the UI.
     for (const p of BATCH.map((x) => x.id)) {
-      expect(existsSync(join(REPO_ROOT, "public", "providers", `${p}.png`))).toBe(true);
+      expect(existsSync(join(REPO_ROOT, "public", "providers", `${p}.webp`))).toBe(true);
     }
   });
 });

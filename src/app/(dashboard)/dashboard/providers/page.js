@@ -696,7 +696,7 @@ function ProviderCard({ providerId, provider, stats, authType, onToggle }) {
               }}
             >
               <ProviderIcon
-                src={`/providers/${provider.id}.png`}
+                src={`/providers/${provider.id}.webp`}
                 alt={provider.name}
                 size={30}
                 className="object-contain rounded-lg max-w-[32px] max-h-[32px]"
@@ -795,9 +795,9 @@ function ApiKeyProviderCard({
   const getIconPath = () => {
     if (isCompatible && provider.apiType)
       return provider.apiType === "responses"
-        ? "/providers/oai-r.png"
-        : "/providers/oai-cc.png";
-    if (isAnthropicCompatible) return "/providers/anthropic-m.png";
+        ? "/providers/oai-r.webp"
+        : "/providers/oai-cc.webp";
+    if (isAnthropicCompatible) return "/providers/anthropic-m.webp";
     return getProviderIconSrc(provider.id);
   };
 

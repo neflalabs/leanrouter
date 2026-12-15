@@ -235,79 +235,79 @@ URLs padrão:
   <table>
 <tr>
       <td align="center" width="120">
-        <img src="../public/providers/claude.png" width="60" alt="Claude Code"/><br/>
+        <img src="../public/providers/claude.webp" width="60" alt="Claude Code"/><br/>
         <b>Código-Claude</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/openclaw.png" width="60" alt="OpenClaw"/><br/>
+        <img src="../public/providers/openclaw.webp" width="60" alt="OpenClaw"/><br/>
         <b>OpenClaw</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/codex.png" width="60" alt="Codex"/><br/>
+        <img src="../public/providers/codex.webp" width="60" alt="Codex"/><br/>
         <b>Codex</b>
 </td>
       <td align="center" width="120">
-        <img src="../public/providers/opencode.png" width="60" alt="OpenCode"/><br/>
+        <img src="../public/providers/opencode.webp" width="60" alt="OpenCode"/><br/>
         <b>OpenCode</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/cursor.png" width="60" alt="Cursor"/><br/>
+        <img src="../public/providers/cursor.webp" width="60" alt="Cursor"/><br/>
         <b>Cursor</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/antigravity.png" width="60" alt="Antigravity"/><br/>
+        <img src="../public/providers/antigravity.webp" width="60" alt="Antigravity"/><br/>
         <b>antigravidade</b>
 </td>
     </tr>
     <tr>
       <td align="center" width="120">
-        <img src="../public/providers/cline.png" width="60" alt="Cline"/><br/>
+        <img src="../public/providers/cline.webp" width="60" alt="Cline"/><br/>
         <b>Cline</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/continue.png" width="60" alt="Continue"/><br/>
+        <img src="../public/providers/continue.webp" width="60" alt="Continue"/><br/>
         <b>Continuar</b>
       </td>
       <td align="center" width="120">
-<img src="../public/providers/droid.png" width="60" alt="Droid"/><br/>
+<img src="../public/providers/droid.webp" width="60" alt="Droid"/><br/>
         <b>Droid</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/roo.png" width="60" alt="Roo"/><br/>
+        <img src="../public/providers/roo.webp" width="60" alt="Roo"/><br/>
         <b>Roo</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/copilot.png" width="60" alt="Copilot"/><br/>
+        <img src="../public/providers/copilot.webp" width="60" alt="Copilot"/><br/>
         <b>Copilot</b>
       </td>
       <td align="center" width="120">
-<img src="../public/providers/kilocode.png" width="60" alt="Kilo Code"/><br/>
+<img src="../public/providers/kilocode.webp" width="60" alt="Kilo Code"/><br/>
         <b>Código Kilo</b>
       </td>
     </tr>
     <tr>
       <td align="center" width="120">
-        <img src="../public/providers/opendesign.png" width="60" alt="OpenDesign"/><br/>
+        <img src="../public/providers/opendesign.webp" width="60" alt="OpenDesign"/><br/>
         <b>OpenDesign</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/jcode.png" width="60" alt="jcode"/><br/>
+        <img src="../public/providers/jcode.webp" width="60" alt="jcode"/><br/>
         <b>jcódigo</b>
 </td>
       <td align="center" width="120">
-        <img src="../public/providers/grok-cli.png" width="60" alt="Grok Build"/><br/>
+        <img src="../public/providers/grok-cli.webp" width="60" alt="Grok Build"/><br/>
         <b>Grok Build</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/devin-cli.png" width="60" alt="Devin CLI"/><br/>
+        <img src="../public/providers/devin-cli.webp" width="60" alt="Devin CLI"/><br/>
         <b>Devin CLI</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/deepseek-tui.png" width="60" alt="DeepSeek TUI"/><br/>
+        <img src="../public/providers/deepseek-tui.webp" width="60" alt="DeepSeek TUI"/><br/>
         <b>DeepSeek TUI</b>
 </td>
       <td align="center" width="120">
-        <img src="../public/providers/qwen.png" width="60" alt="Qwen Code"/><br/>
+        <img src="../public/providers/qwen.webp" width="60" alt="Qwen Code"/><br/>
         Código <b>Qwen</b>
       </td>
     </tr>
@@ -324,27 +324,27 @@ URLs padrão:
   <table>
 <tr>
       <td align="center" width="120">
-        <img src="../public/providers/claude.png" width="60" alt="Claude Code"/><br/>
+        <img src="../public/providers/claude.webp" width="60" alt="Claude Code"/><br/>
         <b>Código-Claude</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/antigravity.png" width="60" alt="Antigravity"/><br/>
+        <img src="../public/providers/antigravity.webp" width="60" alt="Antigravity"/><br/>
         <b>antigravidade</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/codex.png" width="60" alt="Codex"/><br/>
+        <img src="../public/providers/codex.webp" width="60" alt="Codex"/><br/>
         <b>Codex</b>
 </td>
       <td align="center" width="120">
-        <img src="../public/providers/github.png" width="60" alt="GitHub"/><br/>
+        <img src="../public/providers/github.webp" width="60" alt="GitHub"/><br/>
         <b>GitHub</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/cursor.png" width="60" alt="Cursor"/><br/>
+        <img src="../public/providers/cursor.webp" width="60" alt="Cursor"/><br/>
         <b>Cursor</b>
       </td>
       <td align="center" width="120">
-        <img src="../public/providers/kimchi.png" width="60" alt="Kimchi"/><br/>
+        <img src="../public/providers/kimchi.webp" width="60" alt="Kimchi"/><br/>
         <b>Kimchi</b>
 </td>
     </tr>
@@ -357,17 +357,17 @@ URLs padrão:
   <table>
     <tr>
       <td align="center" width="150">
-        <img src="../public/providers/kiro.png" width="70" alt="Kiro"/><br/>
+        <img src="../public/providers/kiro.webp" width="70" alt="Kiro"/><br/>
         <b>Kiro AI</b><br/>
         <sub>Claude 4.5 + GLM-5 + MiniMax<br/>50 créditos/mês grátis</sub>
 </td>
       <td align="center" width="150">
-        <img src="../public/providers/opencode.png" width="70" alt="OpenCode Free"/><br/>
+        <img src="../public/providers/opencode.webp" width="70" alt="OpenCode Free"/><br/>
         <b>OpenCode grátis</b><br/>
         <sub>Sem autenticação • Modelos de busca automática<br/>Grátis (a lista de modelos varia)</sub>
       </td>
       <td align="center" width="150">
-        <img src="../public/providers/gemini.png" width="70" alt="Vertex AI"/><br/>
+        <img src="../public/providers/gemini.webp" width="70" alt="Vertex AI"/><br/>
         <b>Vertex AI</b><br/>
         <sub>Gemini 3 Pro + GLM-5 + DeepSeek<br/>$300 créditos grátis</sub>
       </td>
@@ -387,79 +387,79 @@ URLs padrão:
   <table>
     <tr>
       <td align="center" width="100">
-        <img src="../public/providers/openrouter.png" width="50" alt="OpenRouter"/><br/>
+        <img src="../public/providers/openrouter.webp" width="50" alt="OpenRouter"/><br/>
 <sub>OpenRouter</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/glm.png" width="50" alt="GLM"/><br/>
+        <img src="../public/providers/glm.webp" width="50" alt="GLM"/><br/>
         <sub>GLM</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/kimi.png" width="50" alt="Kimi"/><br/>
+        <img src="../public/providers/kimi.webp" width="50" alt="Kimi"/><br/>
         <sub>Kimi</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/minimax.png" width="50" alt="MiniMax"/><br/>
+        <img src="../public/providers/minimax.webp" width="50" alt="MiniMax"/><br/>
 <sub>MiniMax</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/openai.png" width="50" alt="OpenAI"/><br/>
+        <img src="../public/providers/openai.webp" width="50" alt="OpenAI"/><br/>
         <sub>OpenAI</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/anthropic.png" width="50" alt="Anthropic"/><br/>
+        <img src="../public/providers/anthropic.webp" width="50" alt="Anthropic"/><br/>
         <sub>Antrópico</sub>
       </td>
     </tr>
     <tr>
 <td align="center" width="100">
-        <img src="../public/providers/gemini.png" width="50" alt="Gemini"/><br/>
+        <img src="../public/providers/gemini.webp" width="50" alt="Gemini"/><br/>
         <sub>Gemini</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/deepseek.png" width="50" alt="DeepSeek"/><br/>
+        <img src="../public/providers/deepseek.webp" width="50" alt="DeepSeek"/><br/>
         <sub>DeepSeek</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/groq.png" width="50" alt="Groq"/><br/>
+        <img src="../public/providers/groq.webp" width="50" alt="Groq"/><br/>
         <sub>Groq</sub>
       </td>
 <td align="center" width="100">
-        <img src="../public/providers/xai.png" width="50" alt="xAI"/><br/>
+        <img src="../public/providers/xai.webp" width="50" alt="xAI"/><br/>
         <sub>xAI</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/mistral.png" width="50" alt="Mistral"/><br/>
+        <img src="../public/providers/mistral.webp" width="50" alt="Mistral"/><br/>
         <sub>Mistral</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/perplexity.png" width="50" alt="Perplexity"/><br/>
+        <img src="../public/providers/perplexity.webp" width="50" alt="Perplexity"/><br/>
         <sub>Perplexidade</sub>
       </td>
 </tr>
     <tr>
       <td align="center" width="100">
-        <img src="../public/providers/together.png" width="50" alt="Together"/><br/>
+        <img src="../public/providers/together.webp" width="50" alt="Together"/><br/>
         <sub>Juntos AI</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/fireworks.png" width="50" alt="Fireworks"/><br/>
+        <img src="../public/providers/fireworks.webp" width="50" alt="Fireworks"/><br/>
         <sub>Fogos de artifício</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/cerebras.png" width="50" alt="Cerebras"/><br/>
+        <img src="../public/providers/cerebras.webp" width="50" alt="Cerebras"/><br/>
 <sub>Cerebras</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/cohere.png" width="50" alt="Cohere"/><br/>
+        <img src="../public/providers/cohere.webp" width="50" alt="Cohere"/><br/>
         <sub>Cohere</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/nvidia.png" width="50" alt="NVIDIA"/><br/>
+        <img src="../public/providers/nvidia.webp" width="50" alt="NVIDIA"/><br/>
         <sub>NVIDIA</sub>
       </td>
       <td align="center" width="100">
-        <img src="../public/providers/siliconflow.png" width="50" alt="SiliconFlow"/><br/>
+        <img src="../public/providers/siliconflow.webp" width="50" alt="SiliconFlow"/><br/>
 <sub>SiliconFlow</sub>
       </td>
     </tr>
