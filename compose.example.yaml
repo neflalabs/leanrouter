@@ -1,0 +1,84 @@
+# leanrouter — Docker Compose example.
+#
+#   cp .env.example .env      # then edit the four secrets below
+#   docker compose -f compose.example.yaml up -d
+#
+# Compose reads `.env` from this directory for ${VARIABLE} interpolation, and the
+# same file is passed into the container. Secrets have no default: the file fails
+# fast instead of starting leanrouter with a guessable password.
+#
+# Run it behind HTTPS before exposing it beyond your machine: the dashboard
+# password also guards the OAuth/credential management API.
+
+name: leanrouter
+
+services:
+  leanrouter:
+    image: ghcr.io/neflalabs/leanrouter:latest
+    # Pin a digest or a version tag in production, e.g.
+    # image: ghcr.io/neflalabs/leanrouter:0.6.3
+    # image: ghcr.io/neflalabs/leanrouter@sha256:<digest>
+    container_name: leanrouter
+    restart: unless-stopped
+
+    ports:
+      # Host port is configurable; the container always listens on 20128.
+      - "${LEANROUTER_PORT:-20128}:20128"
+
+    env_file:
+      - path: .env
+        required: false
+
+    environment:
+      NODE_ENV: production
+      PORT: "20128"
+      HOSTNAME: "0.0.0.0"
+      DATA_DIR: /app/data
+
+      # Required secrets — set them in .env (see .env.example).
+      JWT_SECRET: "${JWT_SECRET:?set JWT_SECRET in .env}"
+      INITIAL_PASSWORD: "${INITIAL_PASSWORD:?set INITIAL_PASSWORD in .env}"
+      API_KEY_SECRET: "${API_KEY_SECRET:?set API_KEY_SECRET in .env}"
+      MACHINE_ID_SALT: "${MACHINE_ID_SALT:?set MACHINE_ID_SALT in .env}"
+
+      # Set true only when the dashboard is served over HTTPS.
+      AUTH_COOKIE_SECURE: "${AUTH_COOKIE_SECURE:-false}"
+
+      # Optional: enables the token-saver compression proxy (see the headroom
+      # service below; start it with `--profile headroom`).
+      HEADROOM_URL: "${HEADROOM_URL:-http://headroom:8787}"
+
+      # Optional request/observability knobs.
+      ENABLE_REQUEST_LOGS: "${ENABLE_REQUEST_LOGS:-false}"
+      OBSERVABILITY_ENABLED: "${OBSERVABILITY_ENABLED:-true}"
+
+    volumes:
+      - leanrouter-data:/app/data
+
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:20128/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+    # Uncomment to attach headroom (requires `--profile headroom`).
+    # depends_on:
+    #   - headroom
+
+  # Optional compression proxy used by the "Headroom" token saver.
+  # Third-party image; start explicitly with: docker compose --profile headroom up -d
+  headroom:
+    image: ghcr.io/chopratejas/headroom:latest
+    profiles: ["headroom"]
+    container_name: leanrouter-headroom
+    restart: unless-stopped
+    expose:
+      - "8787"
+    ports:
+      # Bound to loopback: never publish this to the network.
+      - "127.0.0.1:8787:8787"
+
+volumes:
+  leanrouter-data:
+    name: leanrouter-data
