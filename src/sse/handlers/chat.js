@@ -348,6 +348,7 @@ async function handleSingleModelChat(body, modelStr, clientRawRequest = null, re
       log,
       clientRawRequest,
       connectionId: credentials.connectionId,
+      clientSignal: request?.signal || null,
       userAgent,
       apiKey,
       ccFilterNaming: !!chatSettings.ccFilterNaming,

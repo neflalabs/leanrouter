@@ -15,7 +15,7 @@ function getTimeString() {
  * @param {string} options.provider - Provider name
  * @param {string} options.model - Model name
  */
-export function createStreamController({ onDisconnect, onError, onFinish, onActivity, log, provider, model, reqTag = "" } = {}) {
+export function createStreamController({ onDisconnect, onError, onFinish, onActivity, log, provider, model, reqTag = "", signal = null } = {}) {
   const abortController = new AbortController();
   const startTime = Date.now();
   let disconnected = false;
@@ -30,30 +30,31 @@ export function createStreamController({ onDisconnect, onError, onFinish, onActi
     else console.log(`[${getTimeString()}] ${symbol} ${provider}/${model} · ${status} · ${duration}ms`);
   };
 
+  // The incoming request's signal is the only reliable client-disconnect source:
+  // Next does not call ReadableStream.cancel() when the socket drops.
+  const handleDisconnect = (reason = "client_closed") => {
+    if (disconnected) return;
+    disconnected = true;
+    onFinish?.();
+    dbg("CTRL", `${provider}/${model} | disconnect=${reason} | dur=${Date.now() - startTime}ms`);
+    abortTimeout = setTimeout(() => { abortController.abort(); }, 500);
+    onDisconnect?.({ reason, duration: Date.now() - startTime });
+  };
+  if (signal) {
+    if (signal.aborted) handleDisconnect("client_aborted");
+    else signal.addEventListener("abort", () => handleDisconnect("client_aborted"), { once: true });
+  }
+
   return {
     signal: abortController.signal,
+    clientSignal: signal,
     startTime,
 
     isConnected: () => !disconnected,
     onActivity,
 
     // Call when client disconnects
-    handleDisconnect: (reason = "client_closed") => {
-      if (disconnected) return;
-      disconnected = true;
-      onFinish?.();
-
-      // Debug-only: Responses API has no [DONE] sentinel, so codex/droid close the
-      // socket on every completed request. "📊 done" is the authoritative outcome line.
-      dbg("CTRL", `${provider}/${model} | disconnect=${reason} | dur=${Date.now() - startTime}ms`);
-
-      // Delay abort to allow cleanup
-      abortTimeout = setTimeout(() => {
-        abortController.abort();
-      }, 500);
-
-      onDisconnect?.({ reason, duration: Date.now() - startTime });
-    },
+    handleDisconnect,
 
     // Call when stream completes normally (no line here — "📊 done" is authoritative)
     handleComplete: () => {
@@ -176,7 +177,7 @@ export function createDisconnectAwareStream(transformStream, streamController, o
     cancel(reason) {
       // Finalize usage/logging before tearing down: the consumer stopped reading,
       // so flush() will never run.
-      try { onCancel?.(); } catch { /* accounting is best-effort */ }
+      try { onCancel?.(); finalizeStream(); } catch { /* accounting is best-effort */ }
       streamController.handleDisconnect(reason || "cancelled");
       reader.cancel();
       writer.abort();
@@ -245,6 +246,15 @@ export function pipeWithDisconnect(providerResponse, transformStream, streamCont
     handleDisconnect: (r) => { dbg(tag, `disconnect: ${r} | chunks=${chunkCount} | bytes=${totalBytes} | dur=${Date.now() - t0}ms`); clearStall(); streamController.handleDisconnect(r); },
     abort: () => { clearStall(); streamController.abort(); }
   };
+
+  const finalizeStream = () => {
+    try { transformStream.finalizeStream?.(); } catch { /* accounting is best-effort */ }
+  };
+  const clientSignal = streamController.clientSignal;
+  if (clientSignal) {
+    if (clientSignal.aborted) finalizeStream();
+    else clientSignal.addEventListener("abort", finalizeStream, { once: true });
+  }
 
   armStall();
   dbg(tag, `pipe start | stallTimeout=${stallTimeoutMs}ms`);
