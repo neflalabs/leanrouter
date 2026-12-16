@@ -151,7 +151,7 @@ export function createSSEStream(options = {}) {
     finalizeStream();
   };
 
-  return new TransformStream({
+  const ts = new TransformStream({
     transform(chunk, controller) {
       if (!ttftAt) ttftAt = Date.now();
       const text = decoder.decode(chunk, { stream: true });
@@ -601,6 +601,11 @@ export function createSSEStream(options = {}) {
       }
     }
   });
+  // A client that stops reading early (agent CLIs cancel after the last delta)
+  // never reaches flush(), so usage/logging would be lost. Expose finalizeStream
+  // for the disconnect-aware wrapper to call on cancel.
+  Object.defineProperty(ts, "finalizeStream", { value: finalizeStream, enumerable: false });
+  return ts;
 }
 
 export function createSSETransformStreamWithLogger(targetFormat, sourceFormat, provider = null, reqLogger = null, toolNameMap = null, model = null, connectionId = null, body = null, onStreamComplete = null, apiKey = null, customToolNames = null, credentials = null, onTerminal = null) {
